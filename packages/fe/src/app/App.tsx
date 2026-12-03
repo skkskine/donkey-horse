@@ -1,4 +1,4 @@
-import { Link, Outlet } from "react-router-dom";
+import { Link, Outlet, ScrollRestoration } from "react-router-dom";
 import { useAuth } from "../contexts/useAuth";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
@@ -28,6 +28,8 @@ function App() {
       </div>
 
       <Footer></Footer>
+      {/* new pages open at the top; back/forward restore the previous position */}
+      <ScrollRestoration />
     </div>
   );
 }
