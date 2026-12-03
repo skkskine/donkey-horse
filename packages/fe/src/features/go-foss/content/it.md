@@ -1,6 +1,6 @@
 # servizio di streaming self-hosted con raspberry pi
 
-Guida alla configurazione di un servizio di streaming musicale self-hosted: la musica è sul proprio hard disk, si scarica da Soulseek, è esposta tramite un Raspberry Pi ed è disponibile anche da telefono.
+Guida alla configurazione di un servizio di streaming musicale self-hosted: la musica è sul proprio hard disk, si scarica da Soulseek, è esposta tramite un Raspberry Pi e si ascolta anche da telefono.
 
 ## Cos'è e come funziona
 
