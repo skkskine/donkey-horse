@@ -4,7 +4,12 @@ import packageJson from "../../package.json";
 export default function Footer() {
   return (
     <footer className="text-xs p-3">
-      donkey horse {packageJson.version} - <Link to="/archive">archive</Link>
+      {/* on mobile the name sits on its own line above the links */}
+      <span className="block sm:inline">
+        donkey horse {packageJson.version}
+      </span>
+      <span className="hidden sm:inline"> - </span>
+      <Link to="/archive">archive</Link>
       {" - "}
       <Link to="/go-foss">go-foss</Link>
       {" - "}
