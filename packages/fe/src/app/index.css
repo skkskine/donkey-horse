@@ -3,3 +3,106 @@
 * {
   font-family: ui-monospace, monospace;
 }
+
+/* in the components layer, so tailwind utilities on the page can still override it */
+@layer components {
+  /* long-form markdown pages (go-foss): tailwind resets headings and lists, so restore them */
+  .guide {
+    /* a bit wider than the max-w-xl main column, still centered on it */
+    width: min(42rem, calc(100vw - 2rem));
+    margin-left: 50%;
+    transform: translateX(-50%);
+    text-align: left;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    padding-bottom: 2rem;
+  }
+  /* same palette as the homepage, body text stays white */
+  .guide h1 {
+    @apply text-red-700 italic uppercase;
+    font-size: 1.25rem;
+    margin: 1rem 0;
+  }
+  .guide h2 {
+    @apply text-orange-300 italic;
+    font-size: 1.1rem;
+    margin: 2rem 0 0.75rem;
+    scroll-margin-top: 1rem;
+  }
+  .guide h3 {
+    @apply text-yellow-200 italic;
+    margin: 1.5rem 0 0.5rem;
+    scroll-margin-top: 1rem;
+  }
+  .guide p,
+  .guide pre,
+  .guide table,
+  .guide blockquote {
+    margin: 0.75rem 0;
+  }
+  .guide ul,
+  .guide ol {
+    margin: 0.75rem 0;
+    padding-left: 1.5rem;
+  }
+  .guide ul {
+    list-style: disc;
+  }
+  .guide ol {
+    list-style: decimal;
+  }
+  .guide li {
+    margin: 0.25rem 0;
+  }
+  .guide li::marker {
+    @apply text-blue-600;
+  }
+  .guide a {
+    @apply text-yellow-300 underline;
+  }
+  .guide code {
+    @apply text-green-300;
+    background: #222;
+    padding: 0.1rem 0.3rem;
+  }
+  .guide img {
+    width: 100%;
+    height: auto;
+    margin: 1.5rem 0;
+  }
+  .guide img.phone {
+    width: 16rem;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .guide pre {
+    background: #222;
+    padding: 0.75rem;
+    overflow-x: auto;
+    font-size: 0.8rem;
+  }
+  .guide pre code {
+    @apply text-white;
+    padding: 0;
+  }
+  .guide blockquote {
+    @apply border-l-2 border-red-700;
+    padding-left: 0.75rem;
+  }
+  .guide table {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+  }
+  .guide th {
+    @apply text-orange-300 italic;
+  }
+  .guide th,
+  .guide td {
+    border: 1px solid #444;
+    padding: 0.3rem 0.5rem;
+    vertical-align: top;
+  }
+}

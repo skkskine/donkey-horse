@@ -67,6 +67,14 @@ export const router = createBrowserRouter([
       },
       { path: "/archive", element: <Archive /> },
       {
+        path: "/go-foss",
+        // loaded on demand, so the markdown renderer stays out of the main bundle
+        lazy: () =>
+          import("../features/go-foss/GoFoss").then((m) => ({
+            Component: m.default,
+          })),
+      },
+      {
         path: "/contacts",
         element: <Contacts />,
       },
