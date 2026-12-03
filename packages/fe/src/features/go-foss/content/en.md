@@ -7,7 +7,7 @@ Guide to setting up a self-hosted music streaming service: the music lives on yo
 Components:
 
 - **Raspberry Pi**: small, low-power computer, designed to stay on all the time.
-- **External hard disk**: connected to the Raspberry via USB, holds the music library.
+- **External hard disk**: connected to the Raspberry via usb 3.0, holds the music library.
 - **Docker and Docker Compose**: run programs in isolated environments (*containers*) that are easy to install, update and remove.
 - **Navidrome**: music server. Reads the library, organizes it by artist and album and makes it available.
 - **slskd**: Soulseek client, used from the browser. Downloads the music.
@@ -43,11 +43,11 @@ Every step and every command is explained. Basic knowledge of the terminal or Li
 
 | component | recommended choice | reason | approximate cost |
 | --- | --- | --- | --- |
-| Raspberry Pi | Raspberry Pi 5 with 4 GB of RAM | 4 GB of RAM is enough for this use | €60–80 |
-| power supply | official 27 W USB-C | an insufficient power supply causes shutdowns and disk disconnections; with a power supply that cannot deliver 5 A the Pi 5 limits the current on the USB ports to 600 mA | €10–15 |
+| Raspberry Pi | Raspberry Pi 4 or 5, with 4 GB of RAM | 4 GB of RAM is enough for this use | €60–80 |
+| power supply | official usb-c: 15 W for the Pi 4, 27 W for the Pi 5 | an insufficient power supply causes shutdowns and disk disconnections | €10–15 |
 | microSD | 32 or 64 GB, branded (SanDisk, Samsung, Kingston), class A2 | holds the operating system; cheap cards wear out quickly | €10–15 |
-| case | with heatsink or fan (the official "Active Cooler" also works) | the Raspberry stays on continuously | €10–20 |
-| hard disk | external USB, preferably with its own power supply (3.5" with power adapter, or 2.5" through a powered USB hub) | a 2.5" disk powered only by the USB cable usually works, but separate power reduces the risk of disconnections | €60–120 (2–4 TB) |
+| case | with heatsink or fan (for the Pi 5 the official "Active Cooler" also works) | the Raspberry stays on continuously | €10–20 |
+| hard disk | external usb 3.0, preferably with its own power supply (3.5" with power adapter, or 2.5" through a powered usb 3.0 hub) | a 2.5" disk powered only by the usb 3.0 cable usually works, but separate power reduces the risk of disconnections | €60–120 (2–4 TB) |
 | network cable | ethernet | more stable and faster than wi-fi | €5 |
 
 Space reference: an album in FLAC (CD quality) takes 300–500 MB, in MP3 about 100 MB.
@@ -58,7 +58,7 @@ Space reference: an album in FLAC (CD quality) takes 300–500 MB, in MP3 about 
 
 ## Installing the operating system
 
-The Raspberry is used **headless**: without monitor or keyboard, controlled from a computer over the network. The microSD is prepared so that, on first boot, the Raspberry connects to the network and accepts SSH connections (SSH = protocol for controlling a computer remotely over an encrypted connection, by sending it commands from the terminal).
+The Raspberry is used **headless**: without monitor or keyboard, controlled from a computer over the home network. The microSD is prepared so that, on first boot, the Raspberry connects to the network and accepts SSH connections (SSH = protocol for controlling a computer remotely over an encrypted connection, by sending it commands from the terminal).
 
 ![raspberry pi imager](imager.webp)
 
@@ -114,7 +114,7 @@ sudo reboot
 
 ## Connecting the hard disk
 
-Connect the hard disk to a USB 3 port on the Raspberry and, if it has one, to its power supply.
+Connect the hard disk to a usb 3.0 port on the Raspberry and, if it has one, to its power supply.
 
 ### Finding the disk
 
@@ -161,7 +161,7 @@ In Linux a disk must be **mounted**, i.e. attached to a folder: files written to
 sudo mkdir -p /mnt/hdd
 ```
 
-The **UUID** is a code that identifies the disk regardless of the USB port used. `blkid` shows it:
+The **UUID** is a code that identifies the disk regardless of the usb 3.0 port used. `blkid` shows it:
 
 ```bash
 sudo blkid /dev/sda1
@@ -218,7 +218,7 @@ mkdir -p /mnt/hdd/music/download /mnt/hdd/slskd-incomplete
 
 ### Copying existing music (optional)
 
-Music already on your computer is copied to `/mnt/hdd/music` with an **SFTP** client (file transfer over SSH): [WinSCP](https://winscp.net/) (Windows), [FileZilla](https://filezilla-project.org/) (Windows, macOS and Linux) or [Cyberduck](https://cyberduck.io/) (Windows and macOS). Settings: server `raspi.local`, protocol SFTP, port 22, SSH username and password.
+Music already on your computer is copied to `/mnt/hdd/music` with [FileZilla](https://filezilla-project.org/) (Windows, macOS and Linux), an **SFTP** client (file transfer over SSH). Settings: server `raspi.local`, protocol SFTP, port 22, SSH username and password.
 
 ## Installing Docker
 
@@ -247,7 +247,7 @@ Check: the test container prints a message starting with *"Hello from Docker!"*;
 docker run --rm hello-world
 ```
 
-### Start Docker only with the disk mounted
+### Start Docker only when the disk is mounted
 
 At boot Docker might start before the hard disk is mounted: in that case it would create the music folders on the microSD and slskd would download there. `systemctl edit` creates an additional configuration file for the Docker service:
 
@@ -478,13 +478,13 @@ docker compose up -d
 docker image prune -f
 ```
 
-**Shutting down**: do not cut the power while the Raspberry is running, to avoid damaging the microSD and the data. Shut it down with the following command and unplug it when the LED turns red (Pi 5) or goes off (older models):
+**Shutting down**: do not cut the power while the Raspberry is running, to avoid damaging the microSD and the data. Shut it down with the following command and unplug it when the green LED stops blinking (Pi 4) or the LED turns red (Pi 5):
 
 ```bash
 sudo shutdown -h now
 ```
 
-**Backup**: keep a copy of the music on another disk or computer, together with the `~/music-server` folder (configuration, users, playlists). The same SFTP client used to copy the music works for this, as does an automated backup system, whose setup is beyond the scope of this guide.
+**Backup**: keep a copy of the music on another disk or computer, together with the `~/music-server` folder (configuration, users, playlists). FileZilla works for this, as does an automated backup system, whose setup is beyond the scope of this guide.
 
 ## Glossary
 

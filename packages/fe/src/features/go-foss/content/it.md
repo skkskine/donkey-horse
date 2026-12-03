@@ -7,7 +7,7 @@ Guida alla configurazione di un servizio di streaming musicale self-hosted: la m
 Componenti:
 
 - **Raspberry Pi**: computer di piccole dimensioni e a basso consumo, pensato per restare sempre acceso.
-- **Hard disk esterno**: collegato via USB al Raspberry, contiene la libreria musicale.
+- **Hard disk esterno**: collegato via usb 3.0 al Raspberry, contiene la libreria musicale.
 - **Docker e Docker Compose**: eseguono i programmi in ambienti isolati (*container*), facili da installare, aggiornare e rimuovere.
 - **Navidrome**: server musicale. Legge la libreria, la organizza per artista e album e la rende fruibile.
 - **slskd**: client per Soulseek, utilizzabile dal browser. Serve a scaricare la musica.
@@ -43,11 +43,11 @@ Ogni passaggio e ogni comando sono spiegati. Una conoscenza di base di terminale
 
 | componente | scelta consigliata | motivo | costo indicativo |
 | --- | --- | --- | --- |
-| Raspberry Pi | Raspberry Pi 5 da 4 GB di RAM | 4 GB di RAM sono sufficienti per questo uso | 60–80 € |
-| alimentatore | ufficiale da 27 W USB-C | un alimentatore insufficiente causa spegnimenti e disconnessioni del disco; con un alimentatore che non fornisce 5 A il Pi 5 limita la corrente sulle porte USB a 600 mA | 10–15 € |
+| Raspberry Pi | Raspberry Pi 4 o 5, da 4 GB di RAM | 4 GB di RAM sono sufficienti per questo uso | 60–80 € |
+| alimentatore | ufficiale usb-c: 15 W per il Pi 4, 27 W per il Pi 5 | un alimentatore insufficiente causa spegnimenti e disconnessioni del disco | 10–15 € |
 | microSD | 32 o 64 GB, di marca (SanDisk, Samsung, Kingston), classe A2 | contiene il sistema operativo; le schede economiche si degradano rapidamente | 10–15 € |
-| case | con dissipatore o ventola (anche l'"Active Cooler" ufficiale) | il Raspberry resta acceso in modo continuo | 10–20 € |
-| hard disk | esterno USB, preferibilmente con alimentazione propria (3.5" con alimentatore, oppure 2.5" tramite hub USB alimentato) | un disco 2.5" alimentato solo dal cavo USB in genere funziona, ma un'alimentazione separata riduce il rischio di disconnessioni | 60–120 € (2–4 TB) |
+| case | con dissipatore o ventola (per il Pi 5 anche l'"Active Cooler" ufficiale) | il Raspberry resta acceso in modo continuo | 10–20 € |
+| hard disk | esterno usb 3.0, preferibilmente con alimentazione propria (3.5" con alimentatore, oppure 2.5" tramite hub usb 3.0 alimentato) | un disco 2.5" alimentato solo dal cavo usb 3.0 in genere funziona, ma un'alimentazione separata riduce il rischio di disconnessioni | 60–120 € (2–4 TB) |
 | cavo di rete | ethernet | più stabile e veloce del wi-fi | 5 € |
 
 Riferimento per lo spazio: un album in FLAC (qualità CD) occupa 300–500 MB, in MP3 circa 100 MB.
@@ -58,7 +58,7 @@ Riferimento per lo spazio: un album in FLAC (qualità CD) occupa 300–500 MB, i
 
 ## Installare il sistema operativo
 
-Il Raspberry viene usato in modalità **headless**: senza monitor né tastiera, controllato da un computer attraverso la rete. La microSD viene preparata in modo che, al primo avvio, il Raspberry si connetta alla rete e accetti connessioni SSH (SSH = protocollo che permette di controllare un computer da remoto, tramite una connessione cifrata, inviandogli comandi dal terminale).
+Il Raspberry viene usato in modalità **headless**: senza monitor né tastiera, controllato da un computer attraverso la rete di casa. La microSD viene preparata in modo che, al primo avvio, il Raspberry si connetta alla rete e accetti connessioni SSH (SSH = protocollo che permette di controllare un computer da remoto, tramite una connessione cifrata, inviandogli comandi dal terminale).
 
 ![raspberry pi imager](imager.webp)
 
@@ -114,7 +114,7 @@ sudo reboot
 
 ## Collegare l'hard disk
 
-Collegare l'hard disk a una porta USB 3 del Raspberry e, se previsto, al suo alimentatore.
+Collegare l'hard disk a una porta usb 3.0 del Raspberry e, se previsto, al suo alimentatore.
 
 ### Trovare il disco
 
@@ -161,7 +161,7 @@ In Linux un disco va **montato**, cioè associato a una cartella: i file scritti
 sudo mkdir -p /mnt/hdd
 ```
 
-L'**UUID** è un codice che identifica il disco indipendentemente dalla porta USB usata. `blkid` lo mostra:
+L'**UUID** è un codice che identifica il disco indipendentemente dalla porta usb 3.0 usata. `blkid` lo mostra:
 
 ```bash
 sudo blkid /dev/sda1
@@ -218,7 +218,7 @@ mkdir -p /mnt/hdd/musica/download /mnt/hdd/slskd-incompleti
 
 ### Copiare la musica esistente (opzionale)
 
-La musica già presente sul computer si copia in `/mnt/hdd/musica` con un client **SFTP** (trasferimento file tramite SSH): [WinSCP](https://winscp.net/) (Windows), [FileZilla](https://filezilla-project.org/) (Windows, macOS e Linux) o [Cyberduck](https://cyberduck.io/) (Windows e macOS). Parametri: server `raspi.local`, protocollo SFTP, porta 22, utente e password di SSH.
+La musica già presente sul computer si copia in `/mnt/hdd/musica` con [FileZilla](https://filezilla-project.org/) (Windows, macOS e Linux), un client **SFTP** (trasferimento file tramite SSH). Parametri: server `raspi.local`, protocollo SFTP, porta 22, utente e password di SSH.
 
 ## Installare Docker
 
@@ -247,7 +247,7 @@ Verifica: il container di prova stampa un messaggio che inizia con *"Hello from 
 docker run --rm hello-world
 ```
 
-### Avviare Docker solo con il disco montato
+### Avviare Docker solo quando il disco è montato
 
 All'accensione Docker potrebbe partire prima che l'hard disk sia montato: in quel caso creerebbe le cartelle della musica sulla microSD e slskd scaricherebbe lì. `systemctl edit` crea un file di configurazione aggiuntivo per il servizio Docker:
 
@@ -478,13 +478,13 @@ docker compose up -d
 docker image prune -f
 ```
 
-**Spegnimento**: non togliere l'alimentazione con il Raspberry acceso, per evitare danni alla microSD e ai dati. Spegnere con il comando seguente e scollegare quando il LED diventa rosso (Pi 5) o si spegne (modelli precedenti):
+**Spegnimento**: non togliere l'alimentazione con il Raspberry acceso, per evitare danni alla microSD e ai dati. Spegnere con il comando seguente e scollegare quando il LED verde smette di lampeggiare (Pi 4) o il LED diventa rosso (Pi 5):
 
 ```bash
 sudo shutdown -h now
 ```
 
-**Backup**: conservare una copia della musica su un altro disco o computer, insieme alla cartella `~/musica-server` (configurazione, utenti, playlist). È possibile usare lo stesso client SFTP impiegato per copiare la musica, oppure un sistema di backup automatizzato, la cui configurazione esula da questa guida.
+**Backup**: conservare una copia della musica su un altro disco o computer, insieme alla cartella `~/musica-server` (configurazione, utenti, playlist). È possibile usare FileZilla, oppure un sistema di backup automatizzato, la cui configurazione esula da questa guida.
 
 ## Glossario
 
