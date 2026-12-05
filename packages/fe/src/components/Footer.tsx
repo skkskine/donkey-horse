@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import packageJson from "../../package.json";
+import { CONTACT_EMAIL } from "../features/contacts/contactEmail";
 
 export default function Footer() {
   return (
@@ -16,8 +17,12 @@ export default function Footer() {
       <a href="https://github.com/skkskine/donkey-horse" target="_blank">
         github
       </a>
-      {" - "}
-      <Link to="/contacts">contacts</Link>
+      {CONTACT_EMAIL && (
+        <>
+          {" - "}
+          <Link to="/contacts">contacts</Link>
+        </>
+      )}
     </footer>
   );
 }

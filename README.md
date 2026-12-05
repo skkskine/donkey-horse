@@ -48,6 +48,7 @@ add a `.env` file in `./packages/fe`
 
 ```
 VITE_API_BASE_URL='http://localhost:<backend-port>'
+VITE_CONTACT_EMAIL=<contact-email> # optional, shown in the contacts page; the page is hidden if empty
 ```
 
 and a `.env` file in `./packages/be`
@@ -113,6 +114,7 @@ TRUST_PROXY=
 # fe
 FRONTEND_PORT=<frontend-port> # default 80
 VITE_API_BASE_URL='http://localhost:<backend-port>' # baked into the frontend image at build time
+VITE_CONTACT_EMAIL=<contact-email> # optional, shown in the contacts page; the page is hidden if empty
 
 # smtp
 EMAIL_USER=<smtp-user>
@@ -127,7 +129,7 @@ build and start the containers
 docker compose up -d
 ```
 
-the backend container applies the database migrations before starting. after changing `VITE_API_BASE_URL`, rebuild the frontend image with `docker compose up -d --build`
+the backend container applies the database migrations before starting. after changing `VITE_API_BASE_URL` or `VITE_CONTACT_EMAIL`, rebuild the frontend image with `docker compose up -d --build`
 
 check the backend container logs for the admin credentials (the password is printed only if `ADMIN_PASSWORD` is empty)
 

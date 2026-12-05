@@ -72,6 +72,7 @@ jobs:
             gnmrschnzs/donkeyhorse-fe:latest
           build-args: |
             VITE_API_BASE_URL=${{ secrets.VITE_API_BASE_URL }}
+            VITE_CONTACT_EMAIL=donkeyhorse@tuta.com
 
       - name: Build and push backend image
         id: push-backend
